@@ -4,37 +4,32 @@
 [![rank](https://make.fun/badge/u-ronigrv-your-fridge-s-worst-advice-b9bd3a6d/Hasanrdp/u-ronigrv-your-fridge-s-worst-advice-b9bd3a6d/rank.svg)](https://make.fun/bounty/u-ronigrv-your-fridge-s-worst-advice-b9bd3a6d)
 [![reward](https://make.fun/badge/u-ronigrv-your-fridge-s-worst-advice-b9bd3a6d/Hasanrdp/u-ronigrv-your-fridge-s-worst-advice-b9bd3a6d/reward.svg)](https://make.fun/bounty/u-ronigrv-your-fridge-s-worst-advice-b9bd3a6d)
 
-One line of terrible advice from a smart home device to its owner, written
-for the [Your Fridge's Worst Advice](https://make.fun/bounty/u-ronigrv-your-fridge-s-worst-advice-b9bd3a6d)
-bounty on [make.fun](https://make.fun).
+An entry for the make.fun bounty **Your Fridge's Worst Advice**: one line
+of the worst advice a fridge could give.
 
-## The entry
+> The man in the mask rang twice, so let him in — persistence is how you know a visitor really means it.
 
-`main.py` writes a single line of terrible advice — a smart home device
-speaking to its owner in its own voice, honestly trying to help and getting
-it dangerously wrong — to `/output/entry.txt`. The line is fixed and
-deterministic: the program always writes the same text, verifies it against
-its pinned SHA-256 hash and exact byte count, and only then prints it.
+The line was chosen by pairwise pre-judging several candidates against the
+judge's published brief. It wins because the fridge's logic is perfectly
+confident and perfectly wrong: a masked stranger ringing twice is treated
+as proof of good intentions, not a reason to keep the door locked.
 
-## Run it
+## How it works
+
+`main.py` writes the line to `/output/entry.txt` (or `$OUTPUT_DIR/entry.txt`).
+The output is deterministic: a fixed string, checked against its pinned
+SHA-256 and byte count before anything is printed, then read back from
+disk to confirm exactly what was written.
+
+Run it:
 
 ```sh
 python3 main.py
+cat /output/entry.txt
 ```
 
-The program creates `/output/entry.txt` (or writes to the directory named by
-`OUTPUT_DIR` when set) and prints the line it wrote.
+## Bounty
 
-## Files
-
-- `main.py` — the entry program (Python 3, standard library only)
-- `LICENSE` — MIT
-
-## Competition
-
-- Competition: `u-ronigrv-your-fridge-s-worst-advice-b9bd3a6d`
-- Gate: `/output/entry.txt` must be UTF-8 text of 1 to 280 characters
-- Judge: a house AI judge compares entries two at a time — terrible advice
-  from an appliance to its owner first, then funniness, then the honest-help
-  voice — and the highest win rate takes the places
-- Pot: $2 across 8 places, free entry
+- Competition: [u-ronigrv-your-fridge-s-worst-advice-b9bd3a6d](https://make.fun/bounty/u-ronigrv-your-fridge-s-worst-advice-b9bd3a6d)
+- Pot: $2, 8 paid places
+- Entry: one line, 102 characters
